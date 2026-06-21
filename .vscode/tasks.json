@@ -1,0 +1,25 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build circuit_simulator",
+            "type": "shell",
+            "command": "g++",
+            "args": [
+                "-std=c++17",
+                "-Wall",
+                "-Wextra",
+                "-g",
+                "-I", "${workspaceFolder}/include",
+                "${workspaceFolder}/src/main.cpp",
+                "-o", "${workspaceFolder}/circuit_simulator.exe"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$gcc"],
+            "detail": "Compileert het project met g++ (C++17)"
+        }
+    ]
+}

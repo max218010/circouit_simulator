@@ -1,0 +1,27 @@
+# Full-adder circuit
+# Nodes
+
+A:      INPUT_HIGH;
+B:      INPUT_LOW;
+Cin:    INPUT_HIGH;
+
+# Internal gates
+NODE1:  XOR;
+NODE2:  AND;
+NODE3:  XOR;
+NODE4:  AND;
+NODE5:  OR;
+
+# Outputs
+Sum:    PROBE;
+Cout:   PROBE;
+
+# Edges
+A:      NODE1,NODE2;
+B:      NODE1,NODE2;
+Cin:    NODE3,NODE4;
+NODE1:  NODE3,NODE4;
+NODE3:  Sum;
+NODE2:  NODE5;
+NODE4:  NODE5;
+NODE5:  Cout;
