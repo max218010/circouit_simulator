@@ -1,18 +1,17 @@
 #include <iostream>
-#include "Circuit.h"
-#include "Parser.h"
+#include "Simulator.h"
 
 int main(int argc, char* argv[]) {
     std::cout << "Logica simulator versie 0.14 build 1.\n";
 
-    // Use argument if given, otherwise fall back to full_adder.txt next to the exe
-    std::string inputFile = (argc >= 2) ? argv[1] : "full_adder.txt";
+    // Use argument if given, otherwise fall back to circuit.txt
+    std::string inputFile = (argc >= 2) ? argv[1] : "circuit1.txt";
 
-    Circuit circuit;
-    Parser parser;
+    // Facade pattern: simple interface hides complexity
+    Simulator simulator;
 
     try {
-        parser.parse(inputFile, circuit);
+        simulator.load(inputFile);
     } catch (const std::exception& e) {
         std::cerr << "Error: " << e.what() << "\n";
         std::cerr << "Usage: circuit_simulator.exe <input_file.txt>\n";
@@ -22,7 +21,7 @@ int main(int argc, char* argv[]) {
     }
 
     std::cout << "\nOutput for all probe nodes:\n";
-    circuit.simulate();
+    simulator.run();
     std::cout << "\n...bye\n";
 
     // Keep window open when run by double-clicking

@@ -12,6 +12,7 @@
                 "-g",
                 "-I", "${workspaceFolder}/include",
                 "${workspaceFolder}/src/main.cpp",
+                "${workspaceFolder}/src/Node.cpp",
                 "-o", "${workspaceFolder}/circuit_simulator.exe"
             ],
             "group": {

@@ -23,8 +23,24 @@ public:
     void buildConnections() {
         for (auto& [sourceId, targets] : adjacency) {
             for (auto& targetId : targets) {
-                if (nodes.count(sourceId) && nodes.count(targetId))
-                    nodes[targetId]->addInput(nodes[sourceId]);
+                if (nodes.count(sourceId) && nodes.count(targetId)) {
+                    auto source = nodes[sourceId];
+                    auto target = nodes[targetId];
+                    
+                    target->addInput(source);
+                    
+                    // Observer pattern: if target is a ProbeNode, it observes source
+                    ProbeNode* probe = dynamic_cast<ProbeNode*>(target.get());
+                    if (probe) {
+                        auto probePtr = std::dynamic_pointer_cast<Observer>(
+                            std::dynamic_pointer_cast<ProbeNode>(
+                                nodes[targetId]
+                            )
+                        );
+                        if (probePtr)
+                            source->attach(probePtr);
+                    }
+                }
             }
         }
     }
